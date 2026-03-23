@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Detail | Open Agent Router</title>
+    <link rel="stylesheet" href="/styles.css?v=20260323-home-2" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="brand-text">Open Agent Router</span>
+        </a>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a class="active" href="/agents">Agents</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-head page-head-detail">
+          <div class="breadcrumb">
+            <a href="/agents">Agents</a>
+            <span>/</span>
+            <span id="breadcrumb-name">加载中</span>
+          </div>
+          <p class="eyebrow">Agent Detail</p>
+          <h1 id="agent-page-title">加载中...</h1>
+          <p class="hero-text" id="agent-page-subtitle">正在读取智能体详情。</p>
+        </section>
+
+        <div class="detail-root" id="agent-detail-root">
+          <div class="empty-state">正在加载智能体详情...</div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/common.js?v=20260323-home-2" defer></script>
+    <script src="/agent-detail.js?v=20260323-home-2" defer></script>
+  </body>
+</html>

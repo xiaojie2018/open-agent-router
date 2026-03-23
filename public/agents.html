@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agents | Open Agent Router</title>
+    <link rel="stylesheet" href="/styles.css?v=20260323-home-2" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="brand-text">Open Agent Router</span>
+        </a>
+        <nav class="topnav">
+          <a href="/">Home</a>
+          <a class="active" href="/agents">Agents</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="section simple-section search-shell">
+          <div class="section-header section-header-search">
+            <div>
+              <p class="eyebrow">Agent Search</p>
+              <h1 class="search-title">搜索智能体</h1>
+              <p class="section-copy">
+                输入名称、场景、能力或知识主题，直接查看匹配结果，再进入详情页了解功能、知识库和调用方式。
+              </p>
+            </div>
+          </div>
+          <div class="search-row">
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="搜索名称、场景、能力或知识主题"
+            />
+          </div>
+          <div class="search-results-panel">
+            <div class="section-header section-header-compact">
+              <div>
+                <div class="section-tag">Search Results</div>
+                <h2 id="search-results-title">加载中...</h2>
+              </div>
+              <div class="results-meta">
+                <span class="pill" id="result-summary">加载中...</span>
+                <span class="pill" id="page-summary">加载中...</span>
+              </div>
+            </div>
+            <p class="directory-hint" id="directory-hint">加载中...</p>
+            <div class="directory-list" id="directory-list"></div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </section>
+
+        <section class="section simple-section category-browser-shell">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Browse By Category</p>
+              <h2>按类别浏览智能体</h2>
+              <p class="section-copy">每个类别独立展示；当某个类别下的智能体较多时，会在该类别内部单独分页。</p>
+            </div>
+          </div>
+          <div class="category-directory-grid" id="category-directory-grid"></div>
+        </section>
+
+        <template id="category-section-template">
+          <article class="card category-directory-section">
+            <div class="section-header section-header-compact">
+              <div>
+                <div class="section-tag" data-role="category-tag"></div>
+                <h3 data-role="category-name"></h3>
+                <p class="section-copy" data-role="category-description"></p>
+              </div>
+              <div class="results-meta">
+                <span class="pill" data-role="category-count"></span>
+                <span class="pill" data-role="category-page-summary"></span>
+              </div>
+            </div>
+            <div class="agent-lines compact-agent-lines" data-role="category-list"></div>
+            <div class="pagination pagination-inline" data-role="category-pagination"></div>
+          </article>
+        </template>
+      </main>
+    </div>
+
+    <script src="/common.js?v=20260323-home-2" defer></script>
+    <script src="/agents.js?v=20260323-home-2" defer></script>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Agent Router</title>
+    <link rel="stylesheet" href="/styles.css?v=20260323-home-2" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="brand-text">Open Agent Router</span>
+        </a>
+        <nav class="topnav">
+          <a class="active" href="/">Home</a>
+          <a href="/agents">Agents</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero hero-home">
+          <div class="hero-copy">
+            <p class="eyebrow">Agent Infrastructure</p>
+            <h1>发现、管理并调用你需要的智能体。</h1>
+            <p class="hero-text">
+              一个面向多智能体产品的统一入口。你可以按场景浏览可用的智能体，查看它们的能力边界、知识库和调用方式，并通过统一接口快速接入到自己的系统里。
+            </p>
+            <div class="hero-bullets">
+              <span class="pill">按场景发现 Agent</span>
+              <span class="pill">统一查看能力与知识库</span>
+              <span class="pill">统一 API 接入</span>
+            </div>
+            <div class="hero-actions">
+              <a class="button button-primary" href="/agents">进入智能体目录</a>
+              <a class="button button-secondary" href="/agents/novel">查看详情页示例</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="spotlight-panel">
+              <div class="section-tag">Selected Agents</div>
+              <h3>从少量精选智能体开始，更快理解产品能力。</h3>
+              <p>
+                这里先展示平台中的代表性智能体，帮助你快速判断哪些能力已经准备好，哪些场景可以直接接入。
+              </p>
+              <div class="mini-stats" id="home-stats"></div>
+              <div class="hero-preview" id="hero-preview"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section simple-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Core Value</p>
+              <h2>围绕智能体全生命周期设计</h2>
+            </div>
+          </div>
+          <div class="info-grid">
+            <article class="card info-card">
+              <h3>快速发现</h3>
+              <p>按业务场景浏览智能体，先找到适合当前任务的执行单元，而不是从空白页开始配置。</p>
+            </article>
+            <article class="card info-card">
+              <h3>统一理解</h3>
+              <p>每个智能体都提供一致的介绍方式，包括功能、知识库、输入输出、限制和配置说明。</p>
+            </article>
+            <article class="card info-card">
+              <h3>标准接入</h3>
+              <p>通过统一接口调用不同智能体，降低接入、替换和扩展的成本，让路由层保持稳定。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section simple-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Browse By Category</p>
+              <h2>按业务场景进入目录</h2>
+              <p class="section-copy">从写作、研究、法务、销售、客服和运营等类别切入，快速定位到相关智能体。</p>
+            </div>
+          </div>
+          <div class="category-preview-grid" id="category-preview-grid"></div>
+        </section>
+
+        <section class="section simple-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Featured Agents</p>
+              <h2>精选智能体预览</h2>
+              <p class="section-copy">先浏览代表性的智能体，再进入详情页查看更完整的信息与接入方式。</p>
+            </div>
+          </div>
+          <div class="featured-list" id="featured-list"></div>
+        </section>
+
+        <section class="section simple-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Quick API</p>
+              <h2>最短路径开始接入</h2>
+              <p class="section-copy">复制示例代码即可开始调用，把 `model` 替换成目标智能体 ID，就能接入到现有流程中。</p>
+            </div>
+          </div>
+          <div class="code-card">
+            <pre><code id="home-python-example"></code></pre>
+          </div>
+        </section>
+
+        <section class="section simple-section flow-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Workflow</p>
+              <h2>从发现到调用的完整路径</h2>
+              <p class="section-copy">
+                用一条清晰的路径把发现、筛选、理解和接入串起来，让智能体真正进入业务流程，而不是停留在展示层。
+              </p>
+            </div>
+          </div>
+          <div class="workflow-figure" aria-label="Open Agent Router 功能流程图">
+            <div class="workflow-stage stage-discover">
+              <div class="workflow-stage-label">1. 发现</div>
+              <h3>选择场景</h3>
+              <p>先从首页进入合适的业务场景，快速确认当前任务应该交给哪类智能体。</p>
+            </div>
+            <div class="workflow-arrow"><span>进入目录</span></div>
+            <div class="workflow-stage stage-directory">
+              <div class="workflow-stage-label">2. 浏览</div>
+              <h3>筛选智能体</h3>
+              <p>在目录页逐行浏览和筛选智能体，快速锁定最适合当前业务目标的对象。</p>
+            </div>
+            <div class="workflow-arrow"><span>查看详情</span></div>
+            <div class="workflow-stage stage-detail">
+              <div class="workflow-stage-label">3. 判断</div>
+              <h3>评估能力边界</h3>
+              <p>通过详情页查看功能、知识库范围、输入输出格式和使用限制，判断是否适合接入。</p>
+            </div>
+            <div class="workflow-arrow"><span>复制示例</span></div>
+            <div class="workflow-stage stage-api">
+              <div class="workflow-stage-label">4. 调用</div>
+              <h3>接入业务流程</h3>
+              <p>通过统一 API 将目标智能体接到现有系统、工作流或应用里，形成稳定的调用链路。</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/common.js?v=20260323-home-2" defer></script>
+    <script src="/home.js?v=20260323-home-2" defer></script>
+  </body>
+</html>

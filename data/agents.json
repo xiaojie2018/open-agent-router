@@ -1,0 +1,829 @@
+{
+  "updatedAt": "2026-03-23",
+  "site": {
+    "name": "Open Agent Router",
+    "tagline": "One API for Specialized Agents",
+    "description": "A catalog-first directory for multi-agent products. Browse agents by category, inspect their knowledge bases, and route requests through an OpenAI-compatible API without adding a chat UI."
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "name": "内容创作",
+      "description": "面向长文、脚本、内容生产与改写流程的专业 agent。"
+    },
+    {
+      "id": "research",
+      "name": "市场研究",
+      "description": "用于行业扫描、竞品梳理、用户洞察和情报汇总的研究 agent。"
+    },
+    {
+      "id": "legal",
+      "name": "法务合规",
+      "description": "负责合同审查、政策比对和风险提示的合规 agent。"
+    },
+    {
+      "id": "sales",
+      "name": "销售增长",
+      "description": "覆盖线索分层、话术建议、行业切入与商机推进。"
+    },
+    {
+      "id": "support",
+      "name": "客户支持",
+      "description": "结合知识库和 SOP 输出标准化客服答复和工单分流。"
+    },
+    {
+      "id": "operations",
+      "name": "运营分析",
+      "description": "分析业务指标、复盘异常和生成跨部门执行建议。"
+    }
+  ],
+  "agents": [
+    {
+      "id": "novel",
+      "slug": "novel",
+      "name": "Novel Studio",
+      "categoryId": "writing",
+      "featured": true,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Content Ops",
+      "visibility": "Team",
+      "latency": "~2s simulated",
+      "knowledgeDocuments": 128,
+      "tagline": "长篇小说策划、人物弧线和章节草拟 agent",
+      "summary": "将一个粗略创意扩展成完整的故事圣经、角色关系与章节节奏方案。",
+      "description": "Novel Studio 面向内容团队与 IP 工作室，负责把输入的题材设定、角色信息和连载目标整理成可执行的长篇小说生产计划。它不会在页面中直接聊天，而是通过 API 接收任务并返回结构化内容产出建议。",
+      "capabilities": [
+        "输出三幕式故事架构与章节节奏表",
+        "生成角色卡、动机链路和冲突升级路径",
+        "根据既有设定文档做世界观一致性检查",
+        "将章节 brief 扩展为可交付的写作大纲"
+      ],
+      "useCases": [
+        "网文连载的季度内容规划",
+        "IP 改编前的人物关系和世界观梳理",
+        "写作团队协作时的统一设定管理"
+      ],
+      "inputs": [
+        "题材与风格要求",
+        "角色设定",
+        "已有章节或背景设定",
+        "目标字数与连载节奏"
+      ],
+      "outputs": [
+        "故事圣经",
+        "章节大纲",
+        "人物关系摘要",
+        "续写任务清单"
+      ],
+      "limitations": [
+        "当前版本只返回基于配置生成的演示结果",
+        "不处理真实文件上传，仅展示知识库能力说明",
+        "不提供网页内聊天框"
+      ],
+      "configuration": {
+        "model": "novel",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "vector + tag filter"
+      },
+      "knowledgeBase": {
+        "overview": "汇集世界观设定集、人物关系卡、叙事结构模板和既有章节库，用于保证风格与设定一致。",
+        "refreshPolicy": "手动同步，支持每日一次批量更新",
+        "formats": [
+          "Markdown",
+          "DOCX",
+          "PDF",
+          "Notion Export"
+        ],
+        "collections": [
+          "世界观设定手册",
+          "角色关系图谱",
+          "连载节奏规范",
+          "过往章节档案"
+        ]
+      }
+    },
+    {
+      "id": "market-radar",
+      "slug": "market-radar",
+      "name": "Market Radar",
+      "categoryId": "research",
+      "featured": true,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Strategy Team",
+      "visibility": "Org",
+      "latency": "~3s simulated",
+      "knowledgeDocuments": 212,
+      "tagline": "竞品扫描、用户洞察和市场情报汇总 agent",
+      "summary": "把零散的市场信息转成结构化研究 brief、对比矩阵和优先级建议。",
+      "description": "Market Radar 负责聚合行业报告、竞品页面、用户调研结果与内部复盘材料，输出适合策略会和产品评审会使用的研究摘要。该 agent 适合作为 API 任务节点，而不是网页聊天工具。",
+      "capabilities": [
+        "生成竞品对比矩阵与差异点评",
+        "聚类用户反馈并提炼高频需求",
+        "输出行业趋势与优先观察指标",
+        "将研究请求改写成标准化调研 brief"
+      ],
+      "useCases": [
+        "季度竞品扫描",
+        "进入新市场前的需求归纳",
+        "产品规划会的输入材料准备"
+      ],
+      "inputs": [
+        "研究目标",
+        "竞品名单",
+        "用户反馈摘要",
+        "行业资料链接或文档说明"
+      ],
+      "outputs": [
+        "竞品矩阵",
+        "趋势摘要",
+        "用户需求分层",
+        "研究优先级清单"
+      ],
+      "limitations": [
+        "不直接抓取外部网页，仅展示目录和 API 原型",
+        "当前版本的 API 返回模拟摘要，不进行真实分析"
+      ],
+      "configuration": {
+        "model": "market-radar",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "metadata filter + semantic search"
+      },
+      "knowledgeBase": {
+        "overview": "整合行业报告、用户访谈摘要、竞品发布记录与内部策略 memo，便于输出标准化研究结论。",
+        "refreshPolicy": "按周同步，关键项目可手动即时刷新",
+        "formats": [
+          "PDF",
+          "CSV",
+          "Markdown",
+          "Slides"
+        ],
+        "collections": [
+          "行业趋势库",
+          "竞品版本追踪",
+          "用户访谈摘录",
+          "战略评审纪要"
+        ]
+      }
+    },
+    {
+      "id": "legal-review",
+      "slug": "legal-review",
+      "name": "Legal Review",
+      "categoryId": "legal",
+      "featured": true,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Legal Desk",
+      "visibility": "Private",
+      "latency": "~2s simulated",
+      "knowledgeDocuments": 96,
+      "tagline": "合同条款审查与风险提示 agent",
+      "summary": "将合同或政策文本映射到企业法务知识库，给出条款风险点和需要人工复核的部分。",
+      "description": "Legal Review 用于合同审查、合作协议初筛和政策合规提示。它适合走审查工作流和知识库比对，不适合做随意聊天，因此页面只展示能力说明和调用方式。",
+      "capabilities": [
+        "标出高风险条款与偏离模板的部分",
+        "比对最新协议模板与过往修订记录",
+        "提示需要人工法务复核的条款块",
+        "输出适合业务同学理解的风险摘要"
+      ],
+      "useCases": [
+        "供应商合同初筛",
+        "市场投放合规审核",
+        "标准协议模板比对"
+      ],
+      "inputs": [
+        "合同摘要",
+        "条款文本",
+        "业务背景",
+        "目标模板名称"
+      ],
+      "outputs": [
+        "风险摘要",
+        "条款对比备注",
+        "人工复核清单",
+        "业务沟通建议"
+      ],
+      "limitations": [
+        "只做风险提示，不替代正式法律意见",
+        "当前原型不接收真实文件上传"
+      ],
+      "configuration": {
+        "model": "legal-review",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "structured markdown",
+        "knowledgeRetrieval": "template match + semantic compare"
+      },
+      "knowledgeBase": {
+        "overview": "包含合同模板、法务审查 checklist、历史修订记录和政策口径，用于做条款比对与风险提示。",
+        "refreshPolicy": "法务团队更新后即时同步",
+        "formats": [
+          "DOCX",
+          "PDF",
+          "Markdown"
+        ],
+        "collections": [
+          "标准合同模板库",
+          "审查清单",
+          "历史修订记录",
+          "政策口径文档"
+        ]
+      }
+    },
+    {
+      "id": "sales-pilot",
+      "slug": "sales-pilot",
+      "name": "Sales Pilot",
+      "categoryId": "sales",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Revenue Ops",
+      "visibility": "Org",
+      "latency": "~2s simulated",
+      "knowledgeDocuments": 164,
+      "tagline": "线索分层、行业切入和跟进建议 agent",
+      "summary": "基于 CRM 线索标签、销售战报和行业案例，为 BD 提供推进建议与话术框架。",
+      "description": "Sales Pilot 适合在销售自动化流程中使用，用来为一个线索生成行业切入点、优先级建议和下一步推进动作。页面展示的是目录和详细说明，不包含即时聊天功能。",
+      "capabilities": [
+        "按线索画像输出优先级与跟进策略",
+        "根据行业案例生成首轮沟通话术",
+        "提炼客户痛点与产品映射关系",
+        "输出销售复盘所需的字段总结"
+      ],
+      "useCases": [
+        "SDR 首轮筛选",
+        "重点行业拓展战役",
+        "销售主管周会复盘"
+      ],
+      "inputs": [
+        "客户名称",
+        "行业与规模",
+        "线索来源",
+        "历史跟进摘要"
+      ],
+      "outputs": [
+        "线索评分",
+        "跟进建议",
+        "首轮话术",
+        "风险与阻力判断"
+      ],
+      "limitations": [
+        "当前版本不接入真实 CRM 数据",
+        "API 返回的是规则化模拟结果"
+      ],
+      "configuration": {
+        "model": "sales-pilot",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "segment filter + semantic search"
+      },
+      "knowledgeBase": {
+        "overview": "结合行业案例库、销售战报、FAQ、客户画像模板，用于提高首轮沟通质量。",
+        "refreshPolicy": "每周自动刷新一次，战役期间按天更新",
+        "formats": [
+          "CRM Export",
+          "Markdown",
+          "Slides",
+          "CSV"
+        ],
+        "collections": [
+          "销售战报库",
+          "行业切入模板",
+          "成功案例摘要",
+          "客户异议 FAQ"
+        ]
+      }
+    },
+    {
+      "id": "support-qa",
+      "slug": "support-qa",
+      "name": "Support QA",
+      "categoryId": "support",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Support Ops",
+      "visibility": "Team",
+      "latency": "~1.5s simulated",
+      "knowledgeDocuments": 301,
+      "tagline": "客服知识库问答和工单分流 agent",
+      "summary": "结合产品文档和客服 SOP，将问题归类为标准答复、升级工单或需人工处理。",
+      "description": "Support QA 适合作为帮助中心和工单系统后的路由层。它依赖知识库检索和规则分流，因此目录页重点展示知识库、输入输出和调用方式，而不提供网页聊天入口。",
+      "capabilities": [
+        "根据问题描述匹配标准回复模板",
+        "识别需要升级给技术或人工客服的问题",
+        "输出工单标签和处理优先级",
+        "关联 FAQ 和版本说明"
+      ],
+      "useCases": [
+        "帮助中心自动答复",
+        "工单前置分流",
+        "升级问题初步分类"
+      ],
+      "inputs": [
+        "用户问题",
+        "订单或账号背景",
+        "产品版本",
+        "工单上下文"
+      ],
+      "outputs": [
+        "标准回复草稿",
+        "工单分类",
+        "升级建议",
+        "关联知识条目"
+      ],
+      "limitations": [
+        "不直接操作工单系统，仅输出建议结果",
+        "演示版 API 不连接真实帮助中心"
+      ],
+      "configuration": {
+        "model": "support-qa",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "json-like markdown",
+        "knowledgeRetrieval": "faq lookup + semantic rerank"
+      },
+      "knowledgeBase": {
+        "overview": "覆盖帮助中心 FAQ、故障排查 SOP、产品版本发布说明和退款政策，支持工单分流前置判断。",
+        "refreshPolicy": "帮助中心更新后自动同步",
+        "formats": [
+          "Markdown",
+          "HTML Export",
+          "CSV"
+        ],
+        "collections": [
+          "FAQ 条目",
+          "故障排查 SOP",
+          "版本发布说明",
+          "退款与售后政策"
+        ]
+      }
+    },
+    {
+      "id": "ops-analyst",
+      "slug": "ops-analyst",
+      "name": "Ops Analyst",
+      "categoryId": "operations",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Business Ops",
+      "visibility": "Org",
+      "latency": "~3s simulated",
+      "knowledgeDocuments": 147,
+      "tagline": "业务指标复盘、异常分析和执行建议 agent",
+      "summary": "聚合日报、看板口径和项目复盘材料，输出业务异常判断和行动建议。",
+      "description": "Ops Analyst 适合搭配内部 BI 数据、日报和项目回顾材料使用，帮助业务团队快速定位问题、形成周报与行动项。网页里只展示目录和详情，不提供会话式交互。",
+      "capabilities": [
+        "识别指标异常并生成排查路径",
+        "对齐不同报表口径并做周报摘要",
+        "根据历史项目复盘给出行动建议",
+        "输出跨部门协调清单"
+      ],
+      "useCases": [
+        "经营周报",
+        "活动复盘",
+        "跨部门异常分析"
+      ],
+      "inputs": [
+        "指标摘要",
+        "异常描述",
+        "报表口径说明",
+        "历史复盘链接或材料"
+      ],
+      "outputs": [
+        "异常假设列表",
+        "排查路径",
+        "周报摘要",
+        "行动项清单"
+      ],
+      "limitations": [
+        "不连接实时 BI 系统，仅展示可配置原型",
+        "目前返回的执行建议为模板化结果"
+      ],
+      "configuration": {
+        "model": "ops-analyst",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "report lookup + semantic search"
+      },
+      "knowledgeBase": {
+        "overview": "整合经营周报、项目复盘、口径说明和异常案例库，用于加速业务分析与行动建议生成。",
+        "refreshPolicy": "周报与复盘发布后手动同步",
+        "formats": [
+          "Slides",
+          "Markdown",
+          "CSV",
+          "PDF"
+        ],
+        "collections": [
+          "经营周报库",
+          "活动复盘档案",
+          "指标口径说明",
+          "异常案例集"
+        ]
+      }
+    },
+    {
+      "id": "plot-weaver",
+      "slug": "plot-weaver",
+      "name": "Plot Weaver",
+      "categoryId": "writing",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Story Lab",
+      "visibility": "Team",
+      "latency": "~2s simulated",
+      "knowledgeDocuments": 142,
+      "tagline": "剧情编排、冲突升级和长纲修订 agent",
+      "summary": "围绕已有故事设定，重排节奏、补齐冲突链路并输出更稳定的长篇结构。",
+      "description": "Plot Weaver 面向小说策划、剧本开发和内容编辑团队，用于把分散的剧情节点整理成长纲、转折节点和章节推进路径。页面中展示的是能力说明、知识库范围和调用方式。",
+      "capabilities": [
+        "重排故事节点并输出章节级节奏表",
+        "补齐主线与支线之间的冲突推进关系",
+        "检查人物动机和关键事件之间的因果链",
+        "将散乱笔记整合为可交付长纲"
+      ],
+      "useCases": [
+        "连载大纲重构",
+        "剧本前期冲突设计",
+        "内容编辑二次修订"
+      ],
+      "inputs": [
+        "已有剧情节点",
+        "角色动机摘要",
+        "世界观限制",
+        "目标篇幅"
+      ],
+      "outputs": [
+        "长纲重排方案",
+        "冲突升级路径",
+        "章节节奏表",
+        "修订建议"
+      ],
+      "limitations": [
+        "不直接生成完整正文，仅提供结构化策划结果",
+        "当前版本只返回模拟演示内容"
+      ],
+      "configuration": {
+        "model": "plot-weaver",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "outline lookup + semantic search"
+      },
+      "knowledgeBase": {
+        "overview": "包含剧情模板、冲突设计规范、过往连载长纲和编辑修订案例，用于保证叙事结构稳定。",
+        "refreshPolicy": "编辑团队按项目阶段手动同步",
+        "formats": [
+          "Markdown",
+          "PDF",
+          "DOCX"
+        ],
+        "collections": [
+          "长纲模板库",
+          "冲突设计手册",
+          "剧情修订案例",
+          "编辑批注记录"
+        ]
+      }
+    },
+    {
+      "id": "copy-crafter",
+      "slug": "copy-crafter",
+      "name": "Copy Crafter",
+      "categoryId": "writing",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Brand Team",
+      "visibility": "Org",
+      "latency": "~2s simulated",
+      "knowledgeDocuments": 118,
+      "tagline": "品牌文案、活动页和营销内容 agent",
+      "summary": "根据品牌语气、活动目标和历史素材，输出更统一的营销文案方案。",
+      "description": "Copy Crafter 用于品牌传播、活动页撰写和渠道投放内容整理。它通过品牌规范和素材库生成更一致的表达，不在网页中提供聊天交互。",
+      "capabilities": [
+        "生成活动页主标题与卖点文案",
+        "根据品牌语气改写投放内容",
+        "提炼产品亮点并组合为渠道话术",
+        "输出适合复用的内容模板"
+      ],
+      "useCases": [
+        "活动页上线前的文案准备",
+        "品牌 campaign 的素材统一",
+        "渠道投放话术改写"
+      ],
+      "inputs": [
+        "活动目标",
+        "目标受众",
+        "品牌语气要求",
+        "历史素材或产品卖点"
+      ],
+      "outputs": [
+        "主标题方案",
+        "卖点文案",
+        "渠道话术模板",
+        "改写建议"
+      ],
+      "limitations": [
+        "不直接调用投放平台，只输出文案结果",
+        "演示版不连接真实素材系统"
+      ],
+      "configuration": {
+        "model": "copy-crafter",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "brand guide + asset lookup"
+      },
+      "knowledgeBase": {
+        "overview": "覆盖品牌手册、过往 campaign、渠道规范和产品卖点库，用于保持内容表达一致。",
+        "refreshPolicy": "品牌素材更新后按周同步",
+        "formats": [
+          "Slides",
+          "Markdown",
+          "PDF",
+          "CSV"
+        ],
+        "collections": [
+          "品牌语气手册",
+          "Campaign 素材档案",
+          "渠道规范",
+          "产品卖点库"
+        ]
+      }
+    },
+    {
+      "id": "trend-scout",
+      "slug": "trend-scout",
+      "name": "Trend Scout",
+      "categoryId": "research",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Insight Desk",
+      "visibility": "Org",
+      "latency": "~3s simulated",
+      "knowledgeDocuments": 176,
+      "tagline": "行业动态追踪和热点变化整理 agent",
+      "summary": "追踪行业变化、整理关键事件和主题热度，帮助团队更快感知市场趋势。",
+      "description": "Trend Scout 面向战略、产品和市场团队，负责把行业事件、热点主题和竞争动作整理为可追踪的趋势摘要。页面里展示的是目录与详情，不是聊天产品。",
+      "capabilities": [
+        "按时间线整理行业关键事件",
+        "提炼主题热度变化和讨论焦点",
+        "输出值得继续追踪的趋势列表",
+        "将零散信号合并为主题摘要"
+      ],
+      "useCases": [
+        "周度行业扫描",
+        "管理层趋势摘要",
+        "新主题跟踪"
+      ],
+      "inputs": [
+        "目标行业",
+        "关注主题",
+        "观察时间范围",
+        "已有信号列表"
+      ],
+      "outputs": [
+        "趋势时间线",
+        "主题摘要",
+        "观察清单",
+        "后续研究建议"
+      ],
+      "limitations": [
+        "当前版本不主动抓取外部网页，仅做演示",
+        "输出结果基于配置和样例数据模拟"
+      ],
+      "configuration": {
+        "model": "trend-scout",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "event timeline + semantic search"
+      },
+      "knowledgeBase": {
+        "overview": "整合行业新闻摘要、版本观察记录、研究 memo 和竞品动作库，用于形成趋势时间线。",
+        "refreshPolicy": "每周同步，重点主题支持手动刷新",
+        "formats": [
+          "Markdown",
+          "PDF",
+          "Slides",
+          "CSV"
+        ],
+        "collections": [
+          "行业事件库",
+          "竞品动态追踪",
+          "主题观察 memo",
+          "趋势信号摘录"
+        ]
+      }
+    },
+    {
+      "id": "persona-lab",
+      "slug": "persona-lab",
+      "name": "Persona Lab",
+      "categoryId": "research",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "User Research",
+      "visibility": "Team",
+      "latency": "~3s simulated",
+      "knowledgeDocuments": 189,
+      "tagline": "用户画像提炼和需求分群 agent",
+      "summary": "把访谈、工单和行为摘要整理成可复用的人群画像与需求分层。",
+      "description": "Persona Lab 适合产品、增长和研究团队，用于从零散用户材料中生成画像卡、核心诉求和行为分群结果。该页面只展示目录、知识库和调用方式。",
+      "capabilities": [
+        "提炼用户画像卡和关键属性",
+        "按行为与诉求做需求分群",
+        "输出不同人群的核心阻力点",
+        "生成适合产品评审会使用的摘要"
+      ],
+      "useCases": [
+        "用户访谈整理",
+        "需求分层研判",
+        "增长活动的人群细分"
+      ],
+      "inputs": [
+        "访谈摘要",
+        "用户行为特征",
+        "工单或反馈摘录",
+        "目标产品或场景"
+      ],
+      "outputs": [
+        "画像卡",
+        "需求分群",
+        "阻力点摘要",
+        "研究纪要"
+      ],
+      "limitations": [
+        "不替代正式研究分析，仅作资料整理和画像提炼",
+        "演示版不连接真实用户数据库"
+      ],
+      "configuration": {
+        "model": "persona-lab",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "structured markdown",
+        "knowledgeRetrieval": "persona template + semantic clustering"
+      },
+      "knowledgeBase": {
+        "overview": "覆盖用户访谈档案、工单片段、画像模板和行为分层规则，用于快速提炼目标人群。",
+        "refreshPolicy": "访谈结束后手动同步，反馈库按周更新",
+        "formats": [
+          "Markdown",
+          "CSV",
+          "Slides"
+        ],
+        "collections": [
+          "用户访谈档案",
+          "画像模板库",
+          "需求分群规则",
+          "反馈摘录集合"
+        ]
+      }
+    },
+    {
+      "id": "ticket-router",
+      "slug": "ticket-router",
+      "name": "Ticket Router",
+      "categoryId": "support",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Support Ops",
+      "visibility": "Org",
+      "latency": "~2s simulated",
+      "knowledgeDocuments": 214,
+      "tagline": "工单分类、优先级判断和升级路径 agent",
+      "summary": "根据问题类型、上下文和历史工单规则，输出更稳定的分单与升级建议。",
+      "description": "Ticket Router 用于客服和技术支持流程中的前置分单环节，帮助团队快速判断归属组、优先级和升级路径。页面中只展示能力说明和调用示例。",
+      "capabilities": [
+        "识别工单主题并匹配处理队列",
+        "根据历史规则输出优先级建议",
+        "判断是否需要升级至技术团队",
+        "补齐客服需要的标签和摘要"
+      ],
+      "useCases": [
+        "售后工单分单",
+        "技术问题升级判断",
+        "客服队列优先级整理"
+      ],
+      "inputs": [
+        "工单摘要",
+        "用户等级或订单背景",
+        "故障描述",
+        "历史处理记录"
+      ],
+      "outputs": [
+        "处理队列建议",
+        "优先级",
+        "升级路径",
+        "标签摘要"
+      ],
+      "limitations": [
+        "不直接写入工单系统，仅返回建议结果",
+        "当前版本不连接实时客服平台"
+      ],
+      "configuration": {
+        "model": "ticket-router",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "json-like markdown",
+        "knowledgeRetrieval": "routing rules + semantic rerank"
+      },
+      "knowledgeBase": {
+        "overview": "包含工单路由规则、升级策略、优先级模板和典型故障案例，用于提高前置分单准确率。",
+        "refreshPolicy": "客服规则更新后即时同步",
+        "formats": [
+          "Markdown",
+          "CSV",
+          "PDF"
+        ],
+        "collections": [
+          "工单路由规则",
+          "升级策略库",
+          "优先级模板",
+          "典型故障案例"
+        ]
+      }
+    },
+    {
+      "id": "help-center-editor",
+      "slug": "help-center-editor",
+      "name": "Help Center Editor",
+      "categoryId": "support",
+      "featured": false,
+      "status": "ACTIVE",
+      "version": "0.1.0",
+      "owner": "Knowledge Ops",
+      "visibility": "Team",
+      "latency": "~2s simulated",
+      "knowledgeDocuments": 167,
+      "tagline": "帮助中心条目整理和知识库优化 agent",
+      "summary": "梳理 FAQ 结构、发现缺失条目并生成更适合帮助中心更新的内容建议。",
+      "description": "Help Center Editor 负责帮助中心内容维护和知识库优化，适合配合客服运营团队一起使用。这个目录页只展示能力边界、知识库来源和 API 调用方式。",
+      "capabilities": [
+        "发现 FAQ 中的缺失主题和重复条目",
+        "将客服高频问题改写为帮助中心条目",
+        "输出目录结构优化建议",
+        "补齐知识条目更新清单"
+      ],
+      "useCases": [
+        "帮助中心季度整理",
+        "FAQ 结构优化",
+        "客服知识库补齐"
+      ],
+      "inputs": [
+        "现有 FAQ 条目",
+        "高频工单摘要",
+        "产品更新说明",
+        "用户检索失败主题"
+      ],
+      "outputs": [
+        "条目补齐建议",
+        "目录结构建议",
+        "FAQ 草稿",
+        "维护清单"
+      ],
+      "limitations": [
+        "不直接修改知识库系统，仅输出建议与草稿",
+        "当前原型不连接真实帮助中心 CMS"
+      ],
+      "configuration": {
+        "model": "help-center-editor",
+        "entrypoint": "/api/v1/chat/completions",
+        "routingMode": "single-agent",
+        "outputFormat": "markdown",
+        "knowledgeRetrieval": "faq graph + semantic search"
+      },
+      "knowledgeBase": {
+        "overview": "覆盖帮助中心目录、FAQ 条目、版本更新记录和检索失败日志，用于发现知识库空缺并提出优化建议。",
+        "refreshPolicy": "帮助中心每次发版后批量同步",
+        "formats": [
+          "HTML Export",
+          "Markdown",
+          "CSV"
+        ],
+        "collections": [
+          "帮助中心目录",
+          "FAQ 条目库",
+          "版本变更说明",
+          "检索失败主题日志"
+        ]
+      }
+    }
+  ]
+}
